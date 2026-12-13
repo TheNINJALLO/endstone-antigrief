@@ -1,6 +1,4 @@
-[Download compatibility release v1.5.25](https://github.com/TheNINJALLO/endstone-antigrief/releases/tag/v1.5.25).
-
-> Compatibility update **1.5.25** targets **Endstone 0.11.16 / BDS 1.26.65.1**, protocol **2225**, Python **3.11+**. API level remains **0.11**. Keep configuration and player data when replacing the wheel. Earlier acceptance records below describe their original builds; current qualification is tracked in the workspace upgrade report.
+> Compatibility build **1.5.26** targets **Endstone 0.11.17 / BDS 1.26.70.3**, protocol **2259**. Use the matching **BlockData 0.6.11**, **Enchantment 1.1.9** and **WorldChunks 0.3.6** bundles where applicable. API level remains **0.11**. Preserve configuration and player data; historical validation below refers to its original builds.
 
 <!-- endstone-professional-header:start -->
 <p align="center">
@@ -13,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="Endstone 0.11.16" src="https://img.shields.io/badge/Endstone-0.11.16-52b7a8?style=flat-square">
+  <img alt="Endstone 0.11.17" src="https://img.shields.io/badge/Endstone-0.11.17-52b7a8?style=flat-square">
   <img alt="API 0.11" src="https://img.shields.io/badge/API-0.11-63b8ff?style=flat-square">
   <img alt="BDS 1.26.65.1" src="https://img.shields.io/badge/BDS-1.26.65.1-8b7dff?style=flat-square">
   <img alt="CPython 3.14" src="https://img.shields.io/badge/CPython-3.14-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
