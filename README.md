@@ -1,4 +1,4 @@
-> Compatibility build **1.5.26** targets **Endstone 0.11.17 / BDS 1.26.70.3**, protocol **2259**. Use the matching **BlockData 0.6.11**, **Enchantment 1.1.9** and **WorldChunks 0.3.6** bundles where applicable. API level remains **0.11**. Preserve configuration and player data; historical validation below refers to its original builds.
+> Compatibility build **1.5.27** targets **Endstone 0.11.18 / BDS 1.26.71.1**, protocol **2259**, API level **0.11**. Use **BlockData 0.6.12** on Linux x86-64 with CPython **3.14** for the required native integration. Preserve configuration and player data. Earlier validation records apply to their original builds.
 
 <!-- endstone-professional-header:start -->
 <p align="center">
@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <img alt="Endstone 0.11.17" src="https://img.shields.io/badge/Endstone-0.11.17-52b7a8?style=flat-square">
+  <img alt="Endstone 0.11.18" src="https://img.shields.io/badge/Endstone-0.11.18-52b7a8?style=flat-square">
   <img alt="API 0.11" src="https://img.shields.io/badge/API-0.11-63b8ff?style=flat-square">
-  <img alt="BDS 1.26.65.1" src="https://img.shields.io/badge/BDS-1.26.65.1-8b7dff?style=flat-square">
+  <img alt="BDS 1.26.71.1" src="https://img.shields.io/badge/BDS-1.26.71.1-8b7dff?style=flat-square">
   <img alt="CPython 3.14" src="https://img.shields.io/badge/CPython-3.14-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
 </p>
 
@@ -31,7 +31,7 @@
 
 ## Overview
 
-BlockData-powered anti-grief logging, exact container NBT snapshots, rollback, and WebUI for Endstone. This release targets BlockData API 0.6.9 on Endstone 0.11.15, Minecraft Bedrock Dedicated Server 1.26.60.6, and CPython 3.14 on Linux x86-64. AntiGrief is distributed as a Python wheel for direct installation in an Endstone server.
+BlockData-powered anti-grief logging, exact container NBT snapshots, rollback, and WebUI for Endstone. This release targets BlockData API 0.6.12 on Endstone 0.11.18, Minecraft Bedrock Dedicated Server 1.26.71.1, and CPython 3.14 on Linux x86-64. AntiGrief is distributed as a Python wheel for direct installation in an Endstone server.
 
 ## What it does
 
@@ -72,25 +72,25 @@ BlockData-powered anti-grief logging, exact container NBT snapshots, rollback, a
 
 | Component | Supported version |
 |---|---|
-| Endstone | `0.11.15` |
+| Endstone | `0.11.18` |
 | Endstone API | `0.11` |
-| Bedrock Dedicated Server | `1.26.60.6` (Minecraft `1.26.60`) |
-| BlockData API | `0.6.9` complete inspector bundle wheel |
+| Bedrock Dedicated Server | `1.26.71.1` (Minecraft `1.26.71`) |
+| BlockData API | `0.6.12` complete inspector bundle wheel |
 | Native runtime | Linux x86-64, CPython `3.14` |
-| Plugin release | `v1.5.24` (local candidate) |
+| Plugin release | `v1.5.27` |
 
 ## Install
 
 Download the wheel from the matching GitHub release:
 
 ```bash
-gh release download v1.5.23 --repo TheNINJALLO/endstone-antigrief --pattern "*.whl"
+gh release download v1.5.27 --repo TheNINJALLO/endstone-antigrief --pattern "*.whl"
 ```
 
 Copy the downloaded wheel into the server's `plugins/` directory, remove any older wheel for the same plugin, and restart Endstone.
 
 > [!IMPORTANT]
-> Use BlockData `0.6.9` with Endstone `0.11.15`, BDS `1.26.60.6`, and CPython `3.14` on Linux x86-64. See the [installation guide](docs/installation.md) for the complete bundle and upgrade steps.
+> Use BlockData `0.6.12` with Endstone `0.11.18`, BDS `1.26.71.1`, and CPython `3.14` on Linux x86-64. See the [installation guide](docs/installation.md) for the complete bundle and upgrade steps.
 
 ## Configuration and secrets
 
@@ -124,13 +124,13 @@ Rollback recreates the block in the correct dimension, waits one server tick for
 
 Install a **matching release** of [`TheNINJALLO/endstone-blockdata-api`](https://github.com/TheNINJALLO/endstone-blockdata-api) before AntiGrief.
 
-The BlockData installation must include both files from the complete platform ZIP:
+Install the complete inspector bundle wheel from the matching Linux release:
 
-Install `endstone_blockdata_inspector-0.6.9-cp314-cp314-linux_x86_64.whl` from the [BlockData v0.6.9 deployment ZIP](https://github.com/TheNINJALLO/endstone-blockdata-api/releases/tag/v0.6.9). This complete wheel contains the Python bridge and loads its matching native `blockdata_api` provider automatically. Do not install an additional standalone provider library alongside it.
+Install `endstone_blockdata_inspector-0.6.12-cp314-cp314-linux_x86_64.whl` from the [BlockData v0.6.12 deployment ZIP](https://github.com/TheNINJALLO/endstone-blockdata-api/releases/tag/v0.6.12). This complete wheel contains the Python bridge and loads its matching native `blockdata_api` provider automatically. Do not install an additional standalone provider library alongside it.
 
 The BDS version, Endstone version, Python ABI, platform, and BlockData release must match. AntiGrief declares `depend = ["blockdata_api"]` and dynamically loads the bridge shipped in the matching inspector wheel.
 
-The supported native set is BlockData v0.6.9, BDS 1.26.60.6, Endstone 0.11.15, and CPython 3.14 on Linux x86-64. The portable SDK wheel alone is insufficient; this BlockData release does not provide a Windows native bundle.
+The supported native set is BlockData v0.6.12, BDS 1.26.71.1, Endstone 0.11.18, and CPython 3.14 on Linux x86-64. The portable SDK wheel alone is insufficient; this BlockData release does not provide a Windows native bundle.
 
 AntiGrief v1.5.18 fixes repeated SQLite flush failures caused by non-UTF-8 item NBT. It escapes canonical JSON for storage and preserves the original bytes for restore. Update AntiGrief as well as BlockData: safe diagnostic SNBT alone does not fix older AntiGrief JSON serialization. The update does not require a database migration.
 
@@ -138,8 +138,8 @@ AntiGrief v1.5.18 fixes repeated SQLite flush failures caused by non-UTF-8 item 
 
 1. Stop the server.
 2. Remove older duplicate BlockData native plugins, inspector wheels, and AntiGrief wheels from `plugins/`.
-3. Copy the complete BlockData 0.6.9 inspector bundle wheel into `plugins/`.
-4. Copy `endstone_antigrief-1.5.24-py3-none-any.whl` for the local candidate (or `1.5.23` from the published release) into `plugins/`.
+3. Copy the complete BlockData 0.6.12 inspector bundle wheel into `plugins/`.
+4. Copy `endstone_antigrief-1.5.27-py3-none-any.whl` into `plugins/`.
 5. Start the server and verify the console reports `BlockData API connected`.
 6. Change the WebUI secret in `plugins/antigrief_data/config.json` before exposing the dashboard.
 
@@ -287,11 +287,11 @@ MIT License. The BlockData API dependency is distributed under its own Apache-2.
 
 Skip building the additional coordinate/time history index by default. This fixes the 1.5.22 startup failure when its index build exhausts database, server-quota, or temporary storage. Existing indexes and audit history are retained. Administrators can opt in with `build_legacy_history_index: true` after checking available storage; optional maintenance failures no longer undo completed database setup or prevent startup. Audit writes still require free space. See [troubleshooting](docs/troubleshooting.md).
 
-## 1.5.22 container performance and BlockData 0.6.9
+## 1.5.22 container performance and BlockData 0.6.12
 
 Routine container-access and item-change messages no longer fill the console. Audit history and unauthorized-access details remain available in the database and WebUI. Container ownership/trust lookups use a bounded cache, unchanged native revisions skip diff work and duplicate close snapshots, and player inventory scans run across multiple ticks. Known ordinary block placements no longer schedule native container checks.
 
-Target the new Endstone 0.11.15 / BDS 1.26.60.6 native release. Recognize the bridge's `canonical` and `snbt` block-entity fields for snapshot metadata, audit rows, and WebUI inspection, while continuing to read older AntiGrief field names. Disabling `store_raw_snbt` excludes both SNBT field names from stored container snapshots. Existing databases and configuration are retained.
+Target the new Endstone 0.11.18 / BDS 1.26.71.1 native release. Recognize the bridge's `canonical` and `snbt` block-entity fields for snapshot metadata, audit rows, and WebUI inspection, while continuing to read older AntiGrief field names. Disabling `store_raw_snbt` excludes both SNBT field names from stored container snapshots. Existing databases and configuration are retained.
 
 See [validation](docs/validation/1.5.22.json) for local regression and Python benchmark results. Live BDS load testing remains pending.
 

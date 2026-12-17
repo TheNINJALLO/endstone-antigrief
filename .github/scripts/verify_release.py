@@ -10,7 +10,7 @@ from pathlib import Path
 
 import endstone
 
-assert endstone.__version__ == "0.11.17", endstone.__version__
+assert endstone.__version__ == "0.11.18", endstone.__version__
 for wheel in sorted(Path("dist").glob("*.whl")):
     with tempfile.TemporaryDirectory(prefix="sdk-compatibility-") as temporary:
         server = Path(temporary)

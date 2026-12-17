@@ -22,7 +22,7 @@ class BlockDataAdapter:
 
     PROVIDER = "endstone-blockdata-api"
     SCHEMA_VERSION = 2
-    EXPECTED_VERSION = "0.6.11"
+    EXPECTED_VERSION = "0.6.12"
 
     _BRIDGE_MODULES = (
         "endstone_blockdata_inspector._endstone_blockdata_live",
