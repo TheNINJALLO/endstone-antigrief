@@ -1,6 +1,6 @@
 # 🦖 Pterodactyl Panel Deployment Guide
 
-This document explains how to deploy and run **AntiGrief v1.5.27** with **BlockData 0.6.12** on servers managed by Pterodactyl Panel. Use Endstone 0.11.18, BDS 1.26.71.1, and CPython 3.14 on Linux x86-64.
+This document explains how to deploy and run **AntiGrief v1.5.28** with **BlockData 0.6.13** on servers managed by Pterodactyl Panel. Use Endstone 0.11.19, BDS 1.26.71.1, and CPython 3.14 on Linux x86-64.
 
 ---
 
@@ -24,8 +24,8 @@ Ensure your Pterodactyl server file manager reflects the following structure ins
 
 ```text
 plugins/
-├── endstone_blockdata_inspector-0.6.12-cp314-cp314-linux_x86_64.whl
-└── endstone_antigrief-1.5.27-py3-none-any.whl
+├── endstone_blockdata_inspector-0.6.13-cp314-cp314-linux_x86_64.whl
+└── endstone_antigrief-1.5.28-py3-none-any.whl
 ```
 
 The complete inspector wheel bundles and loads its matching native provider. Remove older inspector wheels and standalone BlockData libraries while the server is stopped; preserve plugin data folders. See [installation](Installation.md).

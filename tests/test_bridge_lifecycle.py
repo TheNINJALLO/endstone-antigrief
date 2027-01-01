@@ -22,9 +22,11 @@ def test_current_bundled_bridge_precedes_stale_sdk_copy(monkeypatch):
     adapter = loaded.BlockDataAdapter()
     assert adapter.connect(object())
     importer.assert_called_once_with("endstone_blockdata_inspector._endstone_blockdata_live")
+    assert "BlockData 0.6.13 bundle for Endstone 0.11.19" in adapter.player_inventory_error
 
 
 @pytest.mark.parametrize("bridge_version,provider_version", [
+    ("0.6.12", "0.6.13"), ("0.6.13", "0.6.12"),
     ("0.6.6", "0.4.8"), ("0.6.8", "0.6.9"), ("0.6.9", "0.6.8"),
 ])
 def test_version_mismatch_is_rejected_before_calling_native_bridge(
@@ -41,13 +43,17 @@ def test_version_mismatch_is_rejected_before_calling_native_bridge(
     bridge.available.assert_not_called()
 
 
-def test_matching_069_bundle_connects_block_and_player_inventory_services(monkeypatch):
+@pytest.mark.parametrize("version,adapter_name", [
+    ("0.6.9", "bds-26.60-exact-nbt"),
+    ("0.6.13", "bds-26.71-exact-nbt"),
+])
+def test_matching_bundle_connects_block_and_player_inventory_services(monkeypatch, version, adapter_name):
     loaded = module()
     bridge = SimpleNamespace(
-        __version__="0.6.9",
+        __version__=version,
         available=Mock(return_value=True),
         capabilities=Mock(return_value={
-            "adapter": "bds-26.60-exact-nbt", "block_entity_nbt": True, "inventory": True,
+            "adapter": adapter_name, "block_entity_nbt": True, "inventory": True,
         }),
         player_inventory_available=Mock(return_value=True),
         player_inventory_capabilities=Mock(return_value={
@@ -59,12 +65,12 @@ def test_matching_069_bundle_connects_block_and_player_inventory_services(monkey
     monkeypatch.setattr(loaded.importlib, "import_module", lambda name: bridge)
     server = SimpleNamespace(plugin_manager=SimpleNamespace(
         get_plugin=lambda name: SimpleNamespace(
-            _get_description=lambda: SimpleNamespace(version="0.6.9"),
+            _get_description=lambda: SimpleNamespace(version=version),
         ),
     ))
     adapter = loaded.BlockDataAdapter()
     assert adapter.connect(server)
-    assert adapter.capabilities["adapter"] == "bds-26.60-exact-nbt"
+    assert adapter.capabilities["adapter"] == adapter_name
     assert adapter.player_inventory_available
     player = object()
     assert adapter.capture_player_inventory(server, player)["revision"] == (1 << 64) - 1

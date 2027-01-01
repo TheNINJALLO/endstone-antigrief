@@ -1,4 +1,4 @@
-> Compatibility build **1.5.27** targets **Endstone 0.11.18 / BDS 1.26.71.1**, protocol **2259**, API level **0.11**. Use **BlockData 0.6.12** on Linux x86-64 with CPython **3.14** for the required native integration. Preserve configuration and player data. Earlier validation records apply to their original builds.
+> Compatibility build **1.5.28** targets **Endstone 0.11.19 / BDS 1.26.71.1**, protocol **2259**, API level **0.11**. Use **BlockData 0.6.13** on Linux x86-64 with CPython **3.14** for the required native integration. Preserve configuration and player data. Earlier validation records apply to their original builds.
 
 <!-- endstone-professional-header:start -->
 <p align="center">
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="Endstone 0.11.18" src="https://img.shields.io/badge/Endstone-0.11.18-52b7a8?style=flat-square">
+  <img alt="Endstone 0.11.19" src="https://img.shields.io/badge/Endstone-0.11.19-52b7a8?style=flat-square">
   <img alt="API 0.11" src="https://img.shields.io/badge/API-0.11-63b8ff?style=flat-square">
   <img alt="BDS 1.26.71.1" src="https://img.shields.io/badge/BDS-1.26.71.1-8b7dff?style=flat-square">
   <img alt="CPython 3.14" src="https://img.shields.io/badge/CPython-3.14-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
@@ -31,7 +31,7 @@
 
 ## Overview
 
-BlockData-powered anti-grief logging, exact container NBT snapshots, rollback, and WebUI for Endstone. This release targets BlockData API 0.6.12 on Endstone 0.11.18, Minecraft Bedrock Dedicated Server 1.26.71.1, and CPython 3.14 on Linux x86-64. AntiGrief is distributed as a Python wheel for direct installation in an Endstone server.
+BlockData-powered anti-grief logging, exact container NBT snapshots, rollback, and WebUI for Endstone. This release targets BlockData API 0.6.13 on Endstone 0.11.19, Minecraft Bedrock Dedicated Server 1.26.71.1, and CPython 3.14 on Linux x86-64. AntiGrief is distributed as a Python wheel for direct installation in an Endstone server.
 
 ## What it does
 
@@ -72,25 +72,25 @@ BlockData-powered anti-grief logging, exact container NBT snapshots, rollback, a
 
 | Component | Supported version |
 |---|---|
-| Endstone | `0.11.18` |
+| Endstone | `0.11.19` |
 | Endstone API | `0.11` |
 | Bedrock Dedicated Server | `1.26.71.1` (Minecraft `1.26.71`) |
-| BlockData API | `0.6.12` complete inspector bundle wheel |
+| BlockData API | `0.6.13` complete inspector bundle wheel |
 | Native runtime | Linux x86-64, CPython `3.14` |
-| Plugin release | `v1.5.27` |
+| Plugin release | `v1.5.28` |
 
 ## Install
 
 Download the wheel from the matching GitHub release:
 
 ```bash
-gh release download v1.5.27 --repo TheNINJALLO/endstone-antigrief --pattern "*.whl"
+gh release download v1.5.28 --repo TheNINJALLO/endstone-antigrief --pattern "*.whl"
 ```
 
 Copy the downloaded wheel into the server's `plugins/` directory, remove any older wheel for the same plugin, and restart Endstone.
 
 > [!IMPORTANT]
-> Use BlockData `0.6.12` with Endstone `0.11.18`, BDS `1.26.71.1`, and CPython `3.14` on Linux x86-64. See the [installation guide](docs/installation.md) for the complete bundle and upgrade steps.
+> Use BlockData `0.6.13` with Endstone `0.11.19`, BDS `1.26.71.1`, and CPython `3.14` on Linux x86-64. See the [installation guide](docs/installation.md) for the complete bundle and upgrade steps.
 
 ## Configuration and secrets
 
@@ -124,13 +124,11 @@ Rollback recreates the block in the correct dimension, waits one server tick for
 
 Install a **matching release** of [`TheNINJALLO/endstone-blockdata-api`](https://github.com/TheNINJALLO/endstone-blockdata-api) before AntiGrief.
 
-Install the complete inspector bundle wheel from the matching Linux release:
-
-Install `endstone_blockdata_inspector-0.6.12-cp314-cp314-linux_x86_64.whl` from the [BlockData v0.6.12 deployment ZIP](https://github.com/TheNINJALLO/endstone-blockdata-api/releases/tag/v0.6.12). This complete wheel contains the Python bridge and loads its matching native `blockdata_api` provider automatically. Do not install an additional standalone provider library alongside it.
+Install `endstone_blockdata_inspector-0.6.13-cp314-cp314-linux_x86_64.whl` from the [BlockData v0.6.13 deployment ZIP](https://github.com/TheNINJALLO/endstone-blockdata-api/releases/tag/v0.6.13). This complete wheel contains the Python bridge and loads its matching native `blockdata_api` provider automatically. Do not install an additional standalone provider library alongside it.
 
 The BDS version, Endstone version, Python ABI, platform, and BlockData release must match. AntiGrief declares `depend = ["blockdata_api"]` and dynamically loads the bridge shipped in the matching inspector wheel.
 
-The supported native set is BlockData v0.6.12, BDS 1.26.71.1, Endstone 0.11.18, and CPython 3.14 on Linux x86-64. The portable SDK wheel alone is insufficient; this BlockData release does not provide a Windows native bundle.
+The supported native set is BlockData v0.6.13, BDS 1.26.71.1, Endstone 0.11.19, and CPython 3.14 on Linux x86-64. The portable SDK wheel alone is insufficient; this BlockData release does not provide a Windows native bundle.
 
 AntiGrief v1.5.18 fixes repeated SQLite flush failures caused by non-UTF-8 item NBT. It escapes canonical JSON for storage and preserves the original bytes for restore. Update AntiGrief as well as BlockData: safe diagnostic SNBT alone does not fix older AntiGrief JSON serialization. The update does not require a database migration.
 
@@ -138,8 +136,8 @@ AntiGrief v1.5.18 fixes repeated SQLite flush failures caused by non-UTF-8 item 
 
 1. Stop the server.
 2. Remove older duplicate BlockData native plugins, inspector wheels, and AntiGrief wheels from `plugins/`.
-3. Copy the complete BlockData 0.6.12 inspector bundle wheel into `plugins/`.
-4. Copy `endstone_antigrief-1.5.27-py3-none-any.whl` into `plugins/`.
+3. Copy the complete BlockData 0.6.13 inspector bundle wheel into `plugins/`.
+4. Copy `endstone_antigrief-1.5.28-py3-none-any.whl` into `plugins/`.
 5. Start the server and verify the console reports `BlockData API connected`.
 6. Change the WebUI secret in `plugins/antigrief_data/config.json` before exposing the dashboard.
 

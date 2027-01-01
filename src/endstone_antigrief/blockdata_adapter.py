@@ -22,7 +22,7 @@ class BlockDataAdapter:
 
     PROVIDER = "endstone-blockdata-api"
     SCHEMA_VERSION = 2
-    EXPECTED_VERSION = "0.6.12"
+    EXPECTED_VERSION = "0.6.13"
 
     _BRIDGE_MODULES = (
         "endstone_blockdata_inspector._endstone_blockdata_live",
@@ -134,7 +134,7 @@ class BlockDataAdapter:
         else:
             self.player_inventory_error = (
                 "installed BlockData bridge predates player inventory support; "
-                f"install BlockData {self.EXPECTED_VERSION} or newer"
+                f"install the matching BlockData {self.EXPECTED_VERSION} bundle for Endstone 0.11.19"
             )
         return True
 
